@@ -1,0 +1,8 @@
+# Normalize line endings: store as LF, checkout as-is on all platforms
+* text=auto eol=lf
+
+# Force binary for compiled output
+*.exe binary
+*.dll binary
+*.a   binary
+*.lib binary
