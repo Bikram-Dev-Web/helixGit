@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ gitpp
+# ⚡ HelixGit
 
 ### A Git-Compatible Version Control System Written in Modern C++20
 
