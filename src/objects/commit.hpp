@@ -20,5 +20,8 @@ struct Commit {
 /// Throws std::runtime_error on malformed input.
 [[nodiscard]] Commit parse_commit(std::span<const uint8_t> data);
 
+/// Serialize a Commit object into raw bytes.
+[[nodiscard]] std::vector<uint8_t> serialize_commit(const Commit& c);
+
 /// Pretty-print a commit (same as raw text — already human-readable).
 void pretty_print_commit(const Commit& c, std::ostream& out);

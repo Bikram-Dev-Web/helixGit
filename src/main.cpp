@@ -71,6 +71,72 @@ int main(int argc, char* argv[]) {
         cmd_ls_files(ls_stage);
     });
 
+    // ── add ───────────────────────────────────────────────────────────────────
+    std::vector<std::string> add_files;
+    auto* sub_add = app.add_subcommand("add", "Add file contents to the index");
+    sub_add->add_option("files", add_files, "Files to add")->required();
+    sub_add->callback([&] {
+        cmd_add(add_files);
+    });
+
+    // ── write-tree ────────────────────────────────────────────────────────────
+    auto* sub_write_tree = app.add_subcommand("write-tree", "Create a tree object from the current index");
+    sub_write_tree->callback([&] {
+        std::cout << cmd_write_tree() << '\n';
+    });
+
+    // ── read-tree ─────────────────────────────────────────────────────────────
+    std::string read_tree_sha;
+    auto* sub_read_tree = app.add_subcommand("read-tree", "Reads tree information into the index");
+    sub_read_tree->add_option("tree-ish", read_tree_sha, "The tree to read")->required();
+    sub_read_tree->callback([&] {
+        cmd_read_tree(read_tree_sha);
+    });
+
+    // ── status ────────────────────────────────────────────────────────────────
+    auto* sub_status = app.add_subcommand("status", "Show the working tree status");
+    sub_status->callback([&] {
+        cmd_status();
+    });
+
+    // ── commit ────────────────────────────────────────────────────────────────
+    std::string commit_msg;
+    auto* sub_commit = app.add_subcommand("commit", "Record changes to the repository");
+    sub_commit->add_option("-m,--message", commit_msg, "Commit message")->required();
+    sub_commit->callback([&] {
+        cmd_commit(commit_msg);
+    });
+
+    // ── log ───────────────────────────────────────────────────────────────────
+    auto* sub_log = app.add_subcommand("log", "Show commit logs");
+    sub_log->callback([&] {
+        cmd_log();
+    });
+
+    // ── branch ────────────────────────────────────────────────────────────────
+    std::string branch_name;
+    auto* sub_branch = app.add_subcommand("branch", "List or create branches");
+    sub_branch->add_option("name", branch_name, "Name of the branch");
+    sub_branch->callback([&] {
+        cmd_branch(branch_name);
+    });
+
+    // ── checkout ──────────────────────────────────────────────────────────────
+    std::string checkout_target;
+    auto* sub_checkout = app.add_subcommand("checkout", "Switch branches or restore working tree files");
+    sub_checkout->add_option("target", checkout_target, "Branch or commit to checkout")->required();
+    sub_checkout->callback([&] {
+        cmd_checkout(checkout_target);
+    });
+
+    // ── merge ─────────────────────────────────────────────────────────────────
+    std::string merge_target;
+    auto* sub_merge = app.add_subcommand("merge", "Join two or more development histories together");
+    sub_merge->add_option("branch", merge_target, "Branch to merge into current HEAD")->required();
+    sub_merge->callback([&] {
+        cmd_merge(merge_target);
+    });
+
     // ── dispatch ──────────────────────────────────────────────────────────────
     try {
         CLI11_PARSE(app, argc, argv);

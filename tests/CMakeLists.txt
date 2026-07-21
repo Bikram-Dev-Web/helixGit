@@ -53,7 +53,7 @@ add_test(NAME index_tests COMMAND test_index)
 
 # ── test_diff ──────────────────────────────────────────────────────────────────
 # Placeholder — Myers diff is implemented in Phase 3.
-add_executable(test_diff test_diff.cpp)
+add_executable(test_diff test_diff.cpp ../src/core/myers.cpp)
 target_include_directories(test_diff PRIVATE ../src)
 target_link_libraries(test_diff PRIVATE Catch2::Catch2WithMain)
 if(MSVC)

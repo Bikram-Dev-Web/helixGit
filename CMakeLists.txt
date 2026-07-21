@@ -37,6 +37,18 @@ set(GITPP_SOURCES
   src/commands/cmd_hash_object.cpp
   src/commands/cmd_cat_file.cpp
   src/commands/cmd_ls_files.cpp
+  src/commands/cmd_add.cpp
+  src/commands/cmd_write_tree.cpp
+  src/commands/cmd_read_tree.cpp
+  src/commands/cmd_status.cpp
+  src/commands/cmd_commit.cpp
+  src/commands/cmd_log.cpp
+  src/commands/cmd_branch.cpp
+  src/commands/cmd_checkout.cpp
+  src/commands/cmd_merge.cpp
+  src/core/refs.cpp
+  src/core/myers.cpp
+  src/core/dag.cpp
 )
 
 add_executable(gitpp ${GITPP_SOURCES})

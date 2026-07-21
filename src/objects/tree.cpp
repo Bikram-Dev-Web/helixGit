@@ -52,6 +52,18 @@ Tree parse_tree(std::span<const uint8_t> data) {
     return tree;
 }
 
+std::vector<uint8_t> serialize_tree(const Tree& tree) {
+    std::vector<uint8_t> data;
+    for (const auto& e : tree.entries) {
+        data.insert(data.end(), e.mode.begin(), e.mode.end());
+        data.push_back(' ');
+        data.insert(data.end(), e.name.begin(), e.name.end());
+        data.push_back('\0');
+        data.insert(data.end(), e.sha1.begin(), e.sha1.end());
+    }
+    return data;
+}
+
 // ── pretty-print ──────────────────────────────────────────────────────────────
 
 void pretty_print_tree(const Tree& tree, std::ostream& out) {
