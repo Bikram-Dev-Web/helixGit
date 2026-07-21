@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Phase](https://img.shields.io/badge/Phase-1%20Plumbing-green.svg)](#phase-1-plumbing)
 
-> `gitpp` is a from-scratch implementation of Git's core internals. It reads and writes repositories in the **exact same on-disk format as real Git** — objects written by `gitpp` can be read by `git`, and vice versa.
+> `helixgit` is a from-scratch implementation of Git's core internals. It reads and writes repositories in the **exact same on-disk format as real Git** — objects written by `helixgit` can be read by `git`, and vice versa.
 
 </div>
 
@@ -32,7 +32,7 @@
 
 ## Overview
 
-`gitpp` is built to be **fully compatible** with the Git object model:
+`helixgit` is built to be **fully compatible** with the Git object model:
 
 - Objects written by `gitpp hash-object` can be read by `git cat-file`
 - Repositories initialised by `gitpp init` pass `git fsck` with zero errors
