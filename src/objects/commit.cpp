@@ -39,6 +39,19 @@ Commit parse_commit(std::span<const uint8_t> data) {
     return c;
 }
 
+std::vector<uint8_t> serialize_commit(const Commit& c) {
+    std::string text;
+    text += "tree " + c.tree_sha + '\n';
+    for (const auto& p : c.parents)
+        text += "parent " + p + '\n';
+    text += "author " + c.author + '\n';
+    text += "committer " + c.committer + '\n';
+    text += '\n';
+    text += c.message;
+
+    return std::vector<uint8_t>(text.begin(), text.end());
+}
+
 void pretty_print_commit(const Commit& c, std::ostream& out) {
     out << "tree " << c.tree_sha << '\n';
     for (const auto& p : c.parents)

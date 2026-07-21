@@ -24,6 +24,9 @@ struct Tree {
 /// Throws std::runtime_error on malformed input.
 [[nodiscard]] Tree parse_tree(std::span<const uint8_t> data);
 
+/// Serialize a Tree object into raw payload bytes.
+[[nodiscard]] std::vector<uint8_t> serialize_tree(const Tree& tree);
+
 /// Pretty-print a tree in the style of `git cat-file -p <tree>`:
 ///   <mode> <type> <sha1_hex>    <name>
 void pretty_print_tree(const Tree& tree, std::ostream& out);
